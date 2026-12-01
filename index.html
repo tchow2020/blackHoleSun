@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Uma animação estilizada de buraco negro feita com TypeScript e Three.js."
+    />
+    <meta name="theme-color" content="#030108" />
+    <title>Buraco Negro | TypeScript + Three.js</title>
+  </head>
+  <body>
+    <main id="canvas-container" aria-label="Modelo 3D interativo de um buraco negro">
+      <div class="sound-control">
+        <button id="sound-button" type="button">Ativar som</button>
+        <p id="sound-error" role="alert" hidden></p>
+        <audio id="black-hole-sound" src="audio/buraco-negro.mp3" preload="none" loop></audio>
+      </div>
+      <p class="interaction-hint">
+        <span class="desktop-hint">Arraste para orbitar · roda do mouse para zoom</span>
+        <span class="mobile-hint">Arraste para orbitar · pinça para zoom</span>
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  background: #030108;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  background: #030108;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#canvas-container canvas:active {
+  cursor: grabbing;
+}
+
+.sound-control {
+  position: fixed;
+  z-index: 1;
+  top: 1.25rem;
+  right: 1.5rem;
+  max-width: calc(100% - 2rem);
+  text-align: right;
+}
+
+.sound-control button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 999px;
+  background: rgb(9 7 18 / 75%);
+  color: rgb(245 240 255 / 95%);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.sound-control button:hover {
+  background: rgb(65 35 91 / 80%);
+}
+
+.sound-control button:focus-visible {
+  outline: 2px solid #d6a7ff;
+  outline-offset: 3px;
+}
+
+#sound-error {
+  max-width: 18rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(45 12 23 / 90%);
+  color: #ffe4ed;
+  font-size: 0.8rem;
+}
+
+.interaction-hint {
+  position: fixed;
+  z-index: 1;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(9 7 18 / 58%);
+  color: rgb(245 240 255 / 78%);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.mobile-hint {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .interaction-hint {
+    right: 50%;
+    bottom: 1rem;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    transform: translateX(50%);
+  }
+
+  .desktop-hint {
+    display: none;
+  }
+
+  .mobile-hint {
+    display: inline;
+  }
+}
